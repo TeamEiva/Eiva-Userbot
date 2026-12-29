@@ -225,7 +225,7 @@ async def _(event):
             number = float(input_sgra[0])
             currency_from = input_sgra[1].upper()
             currency_to = input_sgra[2].upper()
-            request_url = "https://api.exchangeratesapi.io/latest?base={}".format(
+            request_url = "https://allratestoday.com/api/compat/exchangeratesapi/latest?base={}".format(
                 currency_from
             )
             current_response = requests.get(request_url).json()
@@ -255,9 +255,9 @@ async def _(event):
 async def currencylist(ups):
     if ups.fwd_from:
         return
-    request_url = "https://api.exchangeratesapi.io/latest?base=USD"
+    request_url = "https://allratestoday.com/api/compat/exchangeratesapi/latest?base=USD"
     current_response = requests.get(request_url).json()
-    dil_wale_puch_de_na_chaaa = current_response["rates"]
+    dil_wale_puch_de_na_chaaa = {"USD": 1, **current_response["rates"]}
     hmm = "".join(
         f"`{key}`" + "\t\t\t"
         for key, value in dil_wale_puch_de_na_chaaa.items()
